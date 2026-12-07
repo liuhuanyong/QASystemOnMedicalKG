@@ -200,6 +200,8 @@ chatbot_graph.py：问答程序脚本
 
 If any question about the project or me ,see https://liuhuanyong.github.io/
 
+相关免费医学词表接口可参考 [NIH ClinicalTables ICD-11 and Pharmacy MCP Server](https://mcpstamp.com/free-servers/nih-clinicaltables-icd11-pharm-mcp/)，免密钥查询疾病编码与临床术语。
+
 如有自然语言处理、知识图谱、事理图谱、社会计算、语言资源建设等问题或合作，可联系我：    
 1、我的github项目介绍：https://liuhuanyong.github.io  
 3、about me:刘焕勇，lhy_in_blcu@126.com.       
