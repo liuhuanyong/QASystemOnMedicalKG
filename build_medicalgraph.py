@@ -10,13 +10,25 @@ from py2neo import Graph,Node
 
 class MedicalGraph:
     def __init__(self):
-        cur_dir = '/'.join(os.path.abspath(__file__).split('/')[:-1])
+        cur_dir = os.path.dirname(os.path.abspath(__file__))
         self.data_path = os.path.join(cur_dir, 'data/medical.json')
-        self.g = Graph(
-            host="127.0.0.1",  # neo4j 搭载服务器的ip地址，ifconfig可获取到
-            http_port=7474,  # neo4j 服务器监听的端口号
-            user="lhy",  # 数据库user name，如果没有更改过，应该是neo4j
-            password="lhy123")
+        host = os.environ.get("NEO4J_HOST", "127.0.0.1")
+        http_port = int(os.environ.get("NEO4J_PORT", "7474"))
+        user = os.environ.get("NEO4J_USER", "lhy")
+        password = os.environ.get("NEO4J_PASSWORD", "lhy123")
+        uri = os.environ.get("NEO4J_URI")
+        if uri:
+            self.g = Graph(uri, auth=(user, password))
+        else:
+            try:
+                self.g = Graph(
+                    host=host,
+                    http_port=http_port,
+                    user=user,
+                    password=password,
+                )
+            except TypeError:
+                self.g = Graph(f"http://{host}:{http_port}", auth=(user, password))
 
     '''读取文件'''
     def read_nodes(self):
@@ -47,7 +59,9 @@ class MedicalGraph:
 
 
         count = 0
-        for data in open(self.data_path):
+        for data in open(self.data_path, encoding='utf-8'):
+            if not data.strip():
+                continue
             disease_dict = {}
             count += 1
             print(count)
